@@ -1,0 +1,13 @@
+{
+  "name": "standup-lane",
+  "version": "1.0.0",
+  "description": "A shared daily standup board for a team. State lives in Netlify Database.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4"
+  }
+}

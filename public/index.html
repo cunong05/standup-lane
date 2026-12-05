@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standup Lane</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Standup Lane</h1>
+      <p class="tagline">One board, one link, every teammate in sync.</p>
+    </header>
+
+    <section id="create-panel" class="card">
+      <h2>Start a team board</h2>
+      <p>Make a board and share its link with your team. Everyone posts once a day.</p>
+      <form id="create-form">
+        <label for="board-name">Team or board name</label>
+        <input id="board-name" type="text" maxlength="60" placeholder="e.g. Rocket Team" required>
+        <button type="submit">Create board</button>
+      </form>
+    </section>
+
+    <section id="board-panel" class="hidden">
+      <div class="board-head card">
+        <div>
+          <h2 id="board-title"></h2>
+          <p id="board-code" class="muted"></p>
+        </div>
+        <div class="share">
+          <input id="share-link" type="text" readonly>
+          <button id="copy-link" type="button">Copy link</button>
+        </div>
+      </div>
+
+      <section class="card">
+        <h3>Post your standup</h3>
+        <form id="post-form">
+          <label for="post-name">Your name</label>
+          <input id="post-name" type="text" maxlength="30" placeholder="e.g. Ana" required>
+          <label for="post-yesterday">Yesterday</label>
+          <textarea id="post-yesterday" maxlength="280" rows="2" placeholder="What did you finish yesterday?" required></textarea>
+          <label for="post-today">Today</label>
+          <textarea id="post-today" maxlength="280" rows="2" placeholder="What will you work on today?" required></textarea>
+          <label for="post-blockers">Blockers <span class="muted">(optional)</span></label>
+          <textarea id="post-blockers" maxlength="280" rows="2" placeholder="Anything stuck? Leave empty if nothing is blocked."></textarea>
+          <button type="submit">Post standup</button>
+        </form>
+      </section>
+
+      <section>
+        <div class="board-actions">
+          <h3>Standups</h3>
+          <button id="refresh" type="button" class="secondary">Refresh</button>
+        </div>
+        <div id="posts"></div>
+      </section>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
